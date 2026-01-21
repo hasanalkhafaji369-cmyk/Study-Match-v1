@@ -1,0 +1,152 @@
+index.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Study Method Quiz</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 750px;
+      margin: 40px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    p {
+      text-align: center;
+      color: #555;
+    }
+
+    .question {
+      margin-top: 25px;
+      font-weight: bold;
+    }
+
+    label {
+      display: block;
+      margin: 8px 0;
+      cursor: pointer;
+    }
+
+    button {
+      margin-top: 30px;
+      width: 100%;
+      padding: 14px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      background: #2563eb;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #1e4fd8;
+    }
+
+    #result {
+      display: none;
+      margin-top: 30px;
+      padding: 20px;
+      border-radius: 8px;
+      background: #eef2ff;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>Study Method Finder</h1>
+    <p>Answer 15 questions to discover the best way for you to study</p>
+
+    <form id="quiz">
+
+      <!-- QUESTIONS -->
+      <script>
+        const questions = [
+          "What subject are you studying?",
+          "How much time do you have to study?",
+          "How do you learn best?",
+          "Do you prefer studying alone or with others?",
+          "How long can you focus without a break?",
+          "Do you like structured study plans?",
+          "Are you studying for a test or assignment?",
+          "How confident are you in this subject?",
+          "Do you remember better by writing things down?",
+          "Do you get distracted easily?",
+          "Do you like using technology to study?",
+          "Do you prefer short or long study sessions?",
+          "Does this subject require memorization?",
+          "Do you study better early or last-minute?",
+          "Do you like explaining ideas to others?"
+        ];
+
+        questions.forEach((q, i) => {
+          document.write(`
+            <div class="question">${i + 1}. ${q}</div>
+            <label><input type="radio" name="q${i}" value="visual" required> Seeing diagrams, videos, or charts</label>
+            <label><input type="radio" name="q${i}" value="active"> Practicing, teaching, or doing</label>
+            <label><input type="radio" name="q${i}" value="reading"> Reading and writing notes</label>
+          `);
+        });
+      </script>
+
+      <button type="submit">Get My Study Method</button>
+    </form>
+
+    <div id="result"></div>
+  </div>
+
+  <script>
+    document.getElementById("quiz").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const data = new FormData(this);
+      const scores = {
+        visual: 0,
+        active: 0,
+        reading: 0
+      };
+
+      for (let value of data.values()) {
+        scores[value]++;
+      }
+
+      let best = "visual";
+      if (scores.active > scores.visual && scores.active > scores.reading) {
+        best = "active";
+      } else if (scores.reading > scores.visual) {
+        best = "reading";
+      }
+
+      let message = "";
+      if (best === "visual") {
+        message = "📊 <strong>Visual Learner</strong><br>Use diagrams, mind maps, videos, charts, and color-coded notes.";
+      } else if (best === "active") {
+        message = "🧠 <strong>Active Learner</strong><br>Use practice questions, flashcards, teaching others, and hands-on work.";
+      } else {
+        message = "📘 <strong>Reading/Writing Learner</strong><br>Use textbooks, summaries, rewriting notes, and practice problems.";
+      }
+
+      const result = document.getElementById("result");
+      result.style.display = "block";
+      result.innerHTML = `<h2>Your Best Study Method</h2><p>${message}</p>`;
+    });
+  </script>
+</body>
+</html>
