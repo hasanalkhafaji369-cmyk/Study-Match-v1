@@ -1,152 +1,179 @@
-index.html
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Study Method Quiz</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #f4f6f8;
-      margin: 0;
-      padding: 0;
-    }
-
-    .container {
-      max-width: 750px;
-      margin: 40px auto;
-      background: white;
-      padding: 30px;
-      border-radius: 12px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-    }
-
-    h1 {
-      text-align: center;
-    }
-
-    p {
-      text-align: center;
-      color: #555;
-    }
-
-    .question {
-      margin-top: 25px;
-      font-weight: bold;
-    }
-
-    label {
-      display: block;
-      margin: 8px 0;
-      cursor: pointer;
-    }
-
-    button {
-      margin-top: 30px;
-      width: 100%;
-      padding: 14px;
-      font-size: 16px;
-      border: none;
-      border-radius: 8px;
-      background: #2563eb;
-      color: white;
-      cursor: pointer;
-    }
-
-    button:hover {
-      background: #1e4fd8;
-    }
-
-    #result {
-      display: none;
-      margin-top: 30px;
-      padding: 20px;
-      border-radius: 8px;
-      background: #eef2ff;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rocket Study Quiz</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto&display=swap" rel="stylesheet">
+<style>
+  body {
+    margin: 0;
+    font-family: 'Roboto', sans-serif;
+    background: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1950&q=80') no-repeat center center fixed;
+    background-size: cover;
+    color: white;
+    overflow-x: hidden;
+  }
+  .container {
+    max-width: 700px;
+    margin: 60px auto;
+    background: rgba(0,0,0,0.7);
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 0 30px rgba(0,0,0,0.5);
+    position: relative;
+  }
+  h1 {
+    text-align: center;
+    font-family: 'Orbitron', sans-serif;
+    color: #ffdd57;
+  }
+  .question {
+    font-size: 20px;
+    margin-bottom: 20px;
+    display: none;
+  }
+  .options label {
+    display: block;
+    margin: 12px 0;
+    cursor: pointer;
+    background: rgba(255,255,255,0.1);
+    padding: 12px;
+    border-radius: 8px;
+    transition: 0.3s;
+  }
+  .options label:hover {
+    background: rgba(255,255,255,0.3);
+  }
+  button {
+    margin-top: 20px;
+    width: 100%;
+    padding: 14px;
+    font-size: 18px;
+    border: none;
+    border-radius: 8px;
+    background: #ff7f50;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+  button:hover {
+    background: #ff5722;
+  }
+  #result, #credits {
+    display: none;
+    margin-top: 20px;
+    padding: 20px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 8px;
+    text-align: center;
+  }
+  #credits {
+    margin-top: 40px;
+    font-size: 18px;
+    color: #ffdd57;
+  }
+  #rocket {
+    position: absolute;
+    bottom: -100px;
+    left: -100px;
+    width: 80px;
+    transition: transform 3s ease-in-out;
+    display: none;
+  }
+  @keyframes flyRocket {
+    0% { transform: translate(-100px, 0) rotate(45deg); }
+    100% { transform: translate(800px, -400px) rotate(45deg); }
+  }
+  .fly {
+    display: block;
+    animation: flyRocket 3s forwards;
+  }
+</style>
 </head>
-
 <body>
-  <div class="container">
-    <h1>Study Method Finder</h1>
-    <p>Answer 15 questions to discover the best way for you to study</p>
+<div class="container">
+  <h1>🚀 Rocket Study Quiz 🚀</h1>
+  <form id="quiz"></form>
+  <div id="result"></div>
+  <div id="credits">Credits: Hasan</div>
+  <img src="https://img.icons8.com/emoji/96/000000/rocket-emoji.png" id="rocket" alt="rocket">
+</div>
+<script>
+const questions = [
+  "What subject are you studying?",
+  "How much time do you have to study?",
+  "How do you learn best?",
+  "Do you prefer studying alone or with others?",
+  "How long can you focus without a break?",
+  "Do you like structured study plans?",
+  "Are you studying for a test or assignment?",
+  "How confident are you in this subject?",
+  "Do you remember better by writing things down?",
+  "Do you get distracted easily?",
+  "Do you like using technology to study?",
+  "Do you prefer short or long study sessions?",
+  "Does this subject require memorization?",
+  "Do you study better early or last-minute?",
+  "Do you like explaining ideas to others?"
+];
+const options = [
+  "Seeing diagrams, videos, or charts",
+  "Practicing, teaching, or doing",
+  "Reading and writing notes"
+];
+let currentQ = 0;
+const scores = { visual: 0, active: 0, reading: 0 };
 
-    <form id="quiz">
+const quizForm = document.getElementById('quiz');
+function showQuestion(index){
+  quizForm.innerHTML = '';
+  const qDiv = document.createElement('div');
+  qDiv.className = 'question';
+  qDiv.innerHTML = `<div>${questions[index]}</div>`;
+  const optsDiv = document.createElement('div');
+  optsDiv.className = 'options';
+  options.forEach((opt,i)=>{
+    const label = document.createElement('label');
+    label.innerHTML = `<input type='radio' name='answer' value='${i}' required> ${opt}`;
+    optsDiv.appendChild(label);
+  });
+  quizForm.appendChild(qDiv);
+  quizForm.appendChild(optsDiv);
+  const btn = document.createElement('button');
+  btn.type = 'submit';
+  btn.innerText = 'Next';
+  quizForm.appendChild(btn);
+  qDiv.style.display='block';
+}
+showQuestion(currentQ);
 
-      <!-- QUESTIONS -->
-      <script>
-        const questions = [
-          "What subject are you studying?",
-          "How much time do you have to study?",
-          "How do you learn best?",
-          "Do you prefer studying alone or with others?",
-          "How long can you focus without a break?",
-          "Do you like structured study plans?",
-          "Are you studying for a test or assignment?",
-          "How confident are you in this subject?",
-          "Do you remember better by writing things down?",
-          "Do you get distracted easily?",
-          "Do you like using technology to study?",
-          "Do you prefer short or long study sessions?",
-          "Does this subject require memorization?",
-          "Do you study better early or last-minute?",
-          "Do you like explaining ideas to others?"
-        ];
-
-        questions.forEach((q, i) => {
-          document.write(`
-            <div class="question">${i + 1}. ${q}</div>
-            <label><input type="radio" name="q${i}" value="visual" required> Seeing diagrams, videos, or charts</label>
-            <label><input type="radio" name="q${i}" value="active"> Practicing, teaching, or doing</label>
-            <label><input type="radio" name="q${i}" value="reading"> Reading and writing notes</label>
-          `);
-        });
-      </script>
-
-      <button type="submit">Get My Study Method</button>
-    </form>
-
-    <div id="result"></div>
-  </div>
-
-  <script>
-    document.getElementById("quiz").addEventListener("submit", function(e) {
-      e.preventDefault();
-
-      const data = new FormData(this);
-      const scores = {
-        visual: 0,
-        active: 0,
-        reading: 0
-      };
-
-      for (let value of data.values()) {
-        scores[value]++;
-      }
-
-      let best = "visual";
-      if (scores.active > scores.visual && scores.active > scores.reading) {
-        best = "active";
-      } else if (scores.reading > scores.visual) {
-        best = "reading";
-      }
-
-      let message = "";
-      if (best === "visual") {
-        message = "📊 <strong>Visual Learner</strong><br>Use diagrams, mind maps, videos, charts, and color-coded notes.";
-      } else if (best === "active") {
-        message = "🧠 <strong>Active Learner</strong><br>Use practice questions, flashcards, teaching others, and hands-on work.";
-      } else {
-        message = "📘 <strong>Reading/Writing Learner</strong><br>Use textbooks, summaries, rewriting notes, and practice problems.";
-      }
-
-      const result = document.getElementById("result");
-      result.style.display = "block";
-      result.innerHTML = `<h2>Your Best Study Method</h2><p>${message}</p>`;
-    });
-  </script>
+quizForm.addEventListener('submit', e=>{
+  e.preventDefault();
+  const selected = quizForm.querySelector('input[name="answer"]:checked').value;
+  if(selected==0) scores.visual++;
+  else if(selected==1) scores.active++;
+  else scores.reading++;
+  currentQ++;
+  if(currentQ<questions.length){
+    showQuestion(currentQ);
+  } else {
+    quizForm.style.display='none';
+    const resultDiv = document.getElementById('result');
+    let best = 'visual';
+    if(scores.active>scores.visual && scores.active>scores.reading) best='active';
+    else if(scores.reading>scores.visual) best='reading';
+    let message='';
+    if(best==='visual') message='📊 <strong>Visual Learner</strong><br>Use diagrams, mind maps, videos, charts, and color-coded notes.';
+    else if(best==='active') message='🧠 <strong>Active Learner</strong><br>Use practice questions, flashcards, teaching others, and hands-on work.';
+    else message='📘 <strong>Reading/Writing Learner</strong><br>Use textbooks, summaries, rewriting notes, and practice problems.';
+    resultDiv.style.display='block';
+    resultDiv.innerHTML=`<h2>Your Best Study Method</h2><p>${message}</p>`;
+    document.getElementById('credits').style.display='block';
+    const rocket = document.getElementById('rocket');
+    rocket.classList.add('fly');
+  }
+});
+</script>
 </body>
 </html>
