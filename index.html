@@ -338,30 +338,13 @@ for(let i=0;i<60;i++){
 // =======================
 showQuestion();
 </script>
-
-  </div> <!-- end of #quiz-container -->
-
-<!-- Paste the 30 lines here -->
 <div style="margin-top:20px; text-align:center;">
-  <small style="cursor:pointer; color: #ccc; font-size:14px;" id="credits">Credits</small>
+  <a href="credits.html" target="_blank" style="color:#ccc; font-size:14px; text-decoration:none; cursor:pointer;"
+     onmouseover="this.style.color='#fff'; this.style.textDecoration='underline';"
+     onmouseout="this.style.color='#ccc'; this.style.textDecoration='none';">
+    Credits
+  </a>
 </div>
-
-<script>
-document.getElementById("credits").addEventListener("click", () => {
-  alert("Quiz made by HasanEnterprises");
-});
-
-const creditsEl = document.getElementById("credits");
-creditsEl.addEventListener("mouseover", () => {
-  creditsEl.style.color = "#fff";
-  creditsEl.style.textDecoration = "underline";
-});
-creditsEl.addEventListener("mouseout", () => {
-  creditsEl.style.color = "#ccc";
-  creditsEl.style.textDecoration = "none";
-});
-</script>
 
 </body>
 </html>
-
