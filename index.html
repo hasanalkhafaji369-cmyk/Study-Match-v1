@@ -1,11 +1,343 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Study Method Finder</title>
+<meta charset="UTF-8">
+<title>Ultimate Fancy Study Quiz Mega</title>
+<style>
+/* -------------------------
+  Reset & Body Styling
+------------------------- */
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+body,html{width:100%;height:100%;overflow-x:hidden;}
+body{
+  background: linear-gradient(45deg,#1e1e2f,#3a3a6a,#6a1e8a,#ff6a00);
+  background-size: 800% 800%;
+  animation: gradientBG 25s ease infinite;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  color:white;
+}
+
+/* -------------------------
+  Gradient Animation
+------------------------- */
+@keyframes gradientBG{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+/* -------------------------
+  Quiz Container
+------------------------- */
+#quiz-container{
+  background: rgba(0,0,0,0.65);
+  padding: 40px 60px;
+  border-radius: 20px;
+  box-shadow: 0 0 60px rgba(0,0,0,0.6);
+  text-align:center;
+  max-width:700px;
+  width:90%;
+  transition: transform 0.5s ease, opacity 0.5s ease;
+  position:relative;
+}
+
+/* -------------------------
+  Question Card
+------------------------- */
+#question{
+  font-size:26px;
+  margin-bottom:40px;
+  opacity:0;
+  transform: translateY(30px);
+  animation: fadeInUp 0.7s forwards;
+}
+
+/* -------------------------
+  Buttons
+------------------------- */
+button{
+  padding:18px 35px;
+  margin:15px;
+  font-size:18px;
+  border:none;
+  border-radius:14px;
+  cursor:pointer;
+  background: linear-gradient(45deg,#4a6cff,#3a5be0);
+  color:white;
+  box-shadow:0 10px 25px rgba(0,0,0,0.4);
+  transition: all 0.35s ease;
+}
+button:hover{
+  transform: translateY(-4px) scale(1.1) rotate(-1deg);
+  box-shadow:0 14px 30px rgba(0,0,0,0.5);
+  background: linear-gradient(45deg,#6a7cff,#5a6be0);
+}
+
+/* -------------------------
+  Progress Bar
+------------------------- */
+#progress-container{
+  width:100%;
+  background: rgba(255,255,255,0.2);
+  border-radius:15px;
+  margin:25px 0;
+  height:22px;
+  overflow:hidden;
+}
+#progress-bar{
+  width:0%;
+  height:100%;
+  background: linear-gradient(90deg,#ff6a00,#ffde00);
+  transition: width 0.6s ease;
+}
+
+/* -------------------------
+  Result Display
+------------------------- */
+#result{
+  font-size:28px;
+  margin-top:40px;
+  opacity:0;
+  animation: fadeInUp 1.2s forwards;
+}
+
+/* -------------------------
+  Fade In Animation
+------------------------- */
+@keyframes fadeInUp{
+  to{opacity:1; transform:translateY(0);}
+}
+
+/* -------------------------
+  Confetti Particle
+------------------------- */
+.confetti{
+  position: fixed;
+  width:12px;
+  height:12px;
+  background:red;
+  top:0;
+  left:0;
+  pointer-events:none;
+  opacity:0.8;
+  border-radius:50%;
+  animation: fall linear forwards;
+}
+@keyframes fall{
+  to{transform: translateY(100vh) rotate(360deg); opacity:0;}
+}
+
+/* -------------------------
+  Floating Stars
+------------------------- */
+.star{
+  position:fixed;
+  width:2px;
+  height:2px;
+  background:white;
+  border-radius:50%;
+  opacity:0.8;
+  animation: twinkle linear infinite;
+}
+@keyframes twinkle{
+  0%{opacity:0.2;}
+  50%{opacity:1;}
+  100%{opacity:0.2;}
+}
+
+/* -------------------------
+  Replay Button
+------------------------- */
+#replay{
+  margin-top:20px;
+  padding:15px 40px;
+  font-size:20px;
+  border-radius:16px;
+  background: linear-gradient(45deg,#ff4a6c,#ff3a5b);
+  box-shadow:0 12px 25px rgba(0,0,0,0.5);
+}
+#replay:hover{
+  transform: scale(1.1);
+  box-shadow:0 16px 35px rgba(0,0,0,0.6);
+}
+
+/* -------------------------
+  Animated Question Card Change
+------------------------- */
+@keyframes slideIn{
+  0%{opacity:0; transform: translateX(50px);}
+  100%{opacity:1; transform: translateX(0);}
+}
+@keyframes slideOut{
+  0%{opacity:1; transform: translateX(0);}
+  100%{opacity:0; transform: translateX(-50px);}
+}
+</style>
 </head>
 <body>
+
+<div id="quiz-container">
+  <div id="question">Answer the questions to find your best study method!</div>
+  <div id="answers">
+    <button id="btn1"></button>
+    <button id="btn2"></button>
+    <button id="btn3"></button>
+  </div>
+  <div id="progress-container">
+    <div id="progress-bar"></div>
+  </div>
+  <div id="result"></div>
+  <button id="replay" style="display:none;">Replay Quiz 🔄</button>
+</div>
+
 <script>
-  Document.body.style.backroundColor. = "#1e1e2f";
-  </script>
-  
+// =======================
+// Quiz Data (25 Questions)
+// =======================
+const quiz=[
+  {q:"How do you learn best?", a:["Seeing diagrams","Reading text","Practicing problems"], k:["visual","reading","doing"]},
+  {q:"How long can you focus?", a:["Short bursts","Long periods","Depends on the task"], k:["doing","reading","visual"]},
+  {q:"Do you like repetition?", a:["Yes","No","Sometimes"], k:["reading","visual","doing"]},
+  {q:"Group or solo study?", a:["Group","Solo","Mix"], k:["doing","reading","visual"]},
+  {q:"Retain info better by writing?", a:["Yes","No","Sometimes"], k:["reading","visual","doing"]},
+  {q:"Do you prefer hands-on tasks?", a:["Yes","No","Sometimes"], k:["doing","reading","visual"]},
+  {q:"Memorize facts easily?", a:["Yes","No","Sometimes"], k:["reading","visual","doing"]},
+  {q:"Like diagrams?", a:["Yes","No","Sometimes"], k:["visual","reading","doing"]},
+  {q:"Learn by listening?", a:["Yes","No","Sometimes"], k:["reading","doing","visual"]},
+  {q:"Enjoy teaching others?", a:["Yes","No","Sometimes"], k:["doing","reading","visual"]},
+  {q:"Prefer quiet study?", a:["Yes","No","Sometimes"], k:["reading","visual","doing"]},
+  {q:"Do you like experiments?", a:["Yes","No","Sometimes"], k:["doing","reading","visual"]},
+  {q:"Visual memory strong?", a:["Yes","No","Sometimes"], k:["visual","reading","doing"]},
+  {q:"Prefer flashcards?", a:["Yes","No","Sometimes"], k:["visual","doing","reading"]},
+  {q:"Focus better with music?", a:["Yes","No","Sometimes"], k:["doing","visual","reading"]},
+  {q:"Read vs practice?", a:["Read","Practice","Mix"], k:["reading","doing","visual"]},
+  {q:"Note-taking helps?", a:["Yes","No","Sometimes"], k:["reading","visual","doing"]},
+  {q:"Like problem-solving?", a:["Yes","No","Sometimes"], k:["doing","reading","visual"]},
+  {q:"Quick learner?", a:["Yes","No","Sometimes"], k:["visual","reading","doing"]},
+  {q:"Learn best in morning?", a:["Yes","No","Sometimes"], k:["visual","doing","reading"]},
+  {q:"Need breaks often?", a:["Yes","No","Sometimes"], k:["doing","reading","visual"]},
+  {q:"Like watching tutorials?", a:["Yes","No","Sometimes"], k:["visual","reading","doing"]},
+  {q:"Prefer written instructions?", a:["Yes","No","Sometimes"], k:["reading","visual","doing"]},
+  {q:"Enjoy quizzes?", a:["Yes","No","Sometimes"], k:["doing","visual","reading"]},
+  {q:"Do you doodle notes?", a:["Yes","No","Sometimes"], k:["visual","reading","doing"]}
+];
+
+const scores={visual:0,reading:0,doing:0};
+let currentQuestion=0;
+
+// Elements
+const questionEl=document.getElementById("question");
+const btn1=document.getElementById("btn1");
+const btn2=document.getElementById("btn2");
+const btn3=document.getElementById("btn3");
+const resultEl=document.getElementById("result");
+const progressBar=document.getElementById("progress-bar");
+const replayBtn=document.getElementById("replay");
+
+// =======================
+// Show Question
+// =======================
+function showQuestion(){
+  if(currentQuestion<quiz.length){
+    const q=quiz[currentQuestion];
+    questionEl.style.animation="slideIn 0.6s forwards";
+    questionEl.innerText=q.q;
+    btn1.innerText=q.a[0];
+    btn2.innerText=q.a[1];
+    btn3.innerText=q.a[2];
+    progressBar.style.width=((currentQuestion)/quiz.length*100)+"%";
+  } else {
+    showResult();
+  }
+}
+
+// =======================
+// Answer Clicked
+// =======================
+function answer(key){
+  scores[key]++;
+  currentQuestion++;
+  showQuestion();
+}
+
+// =======================
+// Show Result
+// =======================
+function showResult(){
+  document.getElementById("answers").style.display="none";
+  questionEl.style.display="none";
+  progressBar.style.width="100%";
+  let best=Object.keys(scores).reduce((a,b)=>scores[a]>scores[b]?a:b);
+  const resultText={
+    visual:"Visual Learning (Mind maps, diagrams, videos)",
+    reading:"Reading & Note-taking",
+    doing:"Practice-based Learning"
+  };
+  resultEl.innerText="Your best study method is: "+resultText[best];
+  resultEl.style.opacity="1";
+  launchConfetti(150);
+  replayBtn.style.display="inline-block";
+}
+
+// =======================
+// Button Listeners
+// =======================
+btn1.addEventListener("click",()=>answer(quiz[currentQuestion].k[0]));
+btn2.addEventListener("click",()=>answer(quiz[currentQuestion].k[1]));
+btn3.addEventListener("click",()=>answer(quiz[currentQuestion].k[2]));
+
+// =======================
+// Replay Quiz
+// =======================
+replayBtn.addEventListener("click",()=>{
+  currentQuestion=0;
+  scores.visual=0;scores.reading=0;scores.doing=0;
+  resultEl.innerText="";
+  questionEl.style.display="block";
+  document.getElementById("answers").style.display="block";
+  replayBtn.style.display="none";
+  showQuestion();
+});
+
+// =======================
+// Confetti
+// =======================
+function launchConfetti(amount){
+  for(let i=0;i<amount;i++){
+    const c=document.createElement("div");
+    c.classList.add("confetti");
+    c.style.left=Math.random()*100+"%";
+    c.style.backgroundColor=`hsl(${Math.random()*360},100%,50%)`;
+    c.style.animationDuration=(Math.random()*3+2)+"s";
+    c.style.width=(Math.random()*8+5)+"px";
+    c.style.height=c.style.width;
+    document.body.appendChild(c);
+    setTimeout(()=>{c.remove();},4000);
+  }
+}
+
+// =======================
+// Floating Stars
+// =======================
+for(let i=0;i<60;i++){
+  const s=document.createElement("div");
+  s.classList.add("star");
+  s.style.left=Math.random()*100+"%";
+  s.style.top=Math.random()*100+"%";
+  s.style.width=Math.random()*3+1+"px";
+  s.style.height=s.style.width;
+  s.style.animationDuration=(Math.random()*4+2)+"s";
+  document.body.appendChild(s);
+}
+
+// =======================
+// Start Quiz
+// =======================
+showQuestion();
+</script>
+
+</body>
+</html>
