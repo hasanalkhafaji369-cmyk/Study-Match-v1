@@ -1,180 +1,28 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Study Match</title>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto&display=swap" rel="stylesheet">
-<style>
-  body {
-    margin: 0;
-    font-family: 'Roboto', sans-serif;
-    background: #808080;
-    color: white;
-    overflow-x: hidden;
-  }
-  .container {
-    max-width: 900px;
-    margin: 60px auto;
-    background: rgba(0,0,0,0.7);
-    padding: 60px;
-    border-radius: 12px;
-    box-shadow: 0 0 30px rgba(0,0,0,0.5);
-    position: relative;
-  }
-  h1 {
-    text-align: center;
-    font-family: 'Orbitron', sans-serif;
-    color: #ffdd57;
-  }
-  .question {
-    font-size: 22px;
-    margin-bottom: 20px;
-  }
-  .options label {
-    display: block;
-    margin: 12px 0;
-    cursor: pointer;
-    background: rgba(255,255,255,0.1);
-    padding: 14px;
-    border-radius: 8px;
-    transition: 0.3s;
-  }
-  .options label:hover {
-    background: rgba(255,255,255,0.3);
-  }
-  button {
-    margin-top: 20px;
-    width: 100%;
-    padding: 16px;
-    font-size: 20px;
-    border: none;
-    border-radius: 8px;
-    background: #ff7f50;
-    color: white;
-    cursor: pointer;
-    transition: 0.3s;
-  }
-  button:hover {
-    background: #ff5722;
-  }
-  #result, #credits {
-    display: none;
-    margin-top: 20px;
-    padding: 20px;
-    background: rgba(255,255,255,0.1);
-    border-radius: 8px;
-    text-align: center;
-  }
-  #credits {
-    margin-top: 40px;
-    font-size: 18px;
-    color: #ffdd57;
-  }
-  #rocket {
-    position: absolute;
-    bottom: -100px;
-    left: -100px;
-    width: 80px;
-    display: none;
-  }
-  @keyframes flyRocket {
-    0% { transform: translate(-100px, 0) rotate(45deg); }
-    100% { transform: translate(800px, -400px) rotate(45deg); }
-  }
-  .fly {
-    display: block;
-    animation: flyRocket 3s forwards;
-  }
-</style>
+  <meta charset="UTF-8">
+  <title>Study Method </title>
 </head>
 <body>
-<div class="container">
-  <h1>Study Match</h1>
-  <div id="quiz"></div>
-  <div id="result"></div>
-  <div id="credits">Credits: Hasan</div>
-  <img src="https://img.icons8.com/emoji/96/000000/rocket-emoji.png" id="rocket" alt="rocket">
-</div>
-<script>
-const questions = [
-  "What subject are you studying?",
-  "How much time do you have to study?",
-  "How do you learn best?",
-  "Do you prefer studying alone or with others?",
-  "How long can you focus without a break?",
-  "Do you like structured study plans?",
-  "Are you studying for a test or assignment?",
-  "How confident are you in this subject?",
-  "Do you remember better by writing things down?",
-  "Do you get distracted easily?",
-  "Do you like using technology to study?",
-  "Do you prefer short or long study sessions?",
-  "Does this subject require memorization?",
-  "Do you study better early or last-minute?",
-  "Do you like explaining ideas to others?"
-];
-const options = [
-  "Seeing diagrams, videos, or charts",
-  "Practicing, teaching, or doing",
-  "Reading and writing notes"
-];
 
-let currentQ = 0;
-const scores = { visual: 0, active: 0, reading: 0 };
+  <h1>Study Method </h1>
+  <p>Answer the questions to find your best way to study.</p>
 
-function showQuestion() {
-  const quizDiv = document.getElementById('quiz');
-  quizDiv.innerHTML = '';
-
-  if(currentQ >= questions.length) {
-    showResult();
-    return;
-  }
-
-  const qDiv = document.createElement('div');
-  qDiv.className = 'question';
-  qDiv.innerHTML = `<div>${questions[currentQ]}</div>`;
-  quizDiv.appendChild(qDiv);
-
-  const optsDiv = document.createElement('div');
-  optsDiv.className = 'options';
-  options.forEach((opt,i)=>{
-    const btn = document.createElement('button');
-    btn.innerText = opt;
-    btn.onclick = () => { recordAnswer(i); };
-    optsDiv.appendChild(btn);
-  });
-  quizDiv.appendChild(optsDiv);
-}
-
-function recordAnswer(selected) {
-  if(selected==0) scores.visual++;
-  else if(selected==1) scores.active++;
-  else scores.reading++;
-  currentQ++;
-  showQuestion();
-}
-
-function showResult() {
-  document.getElementById('quiz').style.display='none';
-  const resultDiv = document.getElementById('result');
-  let best = 'visual';
-  if(scores.active>scores.visual && scores.active>scores.reading) best='active';
-  else if(scores.reading>scores.visual) best='reading';
-  let message='';
-  if(best==='visual') message='📊 <strong>Visual Learner</strong><br>Use diagrams, mind maps, videos, charts, and color-coded notes.';
-  else if(best==='active') message='🧠 <strong>Active Learner</strong><br>Use practice questions, flashcards, teaching others, and hands-on work.';
-  else message='📘 <strong>Reading/Writing Learner</strong><br>Use textbooks, summaries, rewriting notes, and practice problems.';
-  resultDiv.style.display='block';
-  resultDiv.innerHTML=`<h2>Your Best Study Method</h2><p>${message}</p>`;
-  document.getElementById('credits').style.display='block';
-
-  const rocket = document.getElementById('rocket');
-  rocket.classList.add('fly');
-}
-
-showQuestion();
-</script>
 </body>
 </html>
+
+<button>Seeing diagrams</button>
+<button>Reading text</button>
+<button>Practicing problems</button>
+
+<body>
+
+  <h1>Study Method Finder</h1>
+  <p>Answer the questions to find your best way to study.</p>
+
+  <button>Seeing diagrams</button>
+  <button>Reading text</button>
+  <button>Practicing problems</button>
+
+</body>
